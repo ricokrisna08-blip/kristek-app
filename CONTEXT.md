@@ -76,6 +76,20 @@ _Avoid_: SLA (istilah ini dipakai longgar di awal proyek, tapi sebenarnya tidak 
 **Laporan Performa**:
 Ringkasan per Teknisi yang hanya diakses Pemilik: jumlah Tiket selesai, rata-rata Durasi Kerja, dan jumlah kali status Pending.
 
+### Jaringan OLT
+
+**PON**:
+Satu port optik di OLT (misal `0/4`) yang melayani banyak ONU lewat splitter. ODP mendapat sinyal dari satu PON; kapasitasnya dibatasi jumlah ONU aktif, total kecepatan Paket, dan kekuatan sinyal (RX).
+_Avoid_: Port (terlalu umum — bisa tertukar dengan port Mikrotik)
+
+**ONU**:
+Perangkat fiber di rumah Pelanggan, terdaftar di OLT dengan Id `PON:nomor` (misal `0/4:28`) dan MAC-nya sendiri. Dipasangkan ke Pelanggan lewat caller-id sesi PPPoE-nya (MAC ONU biasanya caller-id +8 atau −1).
+_Avoid_: Modem
+
+**Data OLT**:
+Snapshot daftar ONU dari export Excel dashboard OLT yang di-upload Pemilik. PON sebuah ODP tidak diinput manual — selalu dihitung dari snapshot terbaru, jadi kalau jalur ODP dipindah ke PON lain, cukup upload export baru.
+_Avoid_: Sinkron OLT (OLT belum bisa diakses langsung dari server; datanya selalu lewat upload)
+
 ### Notifikasi
 
 Semua notifikasi bersifat in-app (ikon lonceng) — tidak ada notifikasi email. Tiga pemicu: Tiket **Ditugaskan** (ke Teknisi terkait), Tiket **Pending** (ke Admin & Pemilik), dan Tiket **Selesai** (ke Admin & Pemilik).

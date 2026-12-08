@@ -23,6 +23,7 @@ import {
   canViewPenagihanDc,
   canApproveSetoranDc,
   canManagePrioritasDc,
+  canViewDataOlt,
 } from "../auth/permissions";
 import { NotifikasiBell } from "../components/NotifikasiBell";
 
@@ -81,6 +82,7 @@ type Props = {
   onNavigateToPenagihanDc: () => void;
   onNavigateToApprovalSetoranDc: () => void;
   onNavigateToPrioritasDc: () => void;
+  onNavigateToDataOlt: () => void;
   onNavigateToChangePassword: () => void;
   onLogout: () => void;
 };
@@ -116,6 +118,7 @@ export function HomeScreen({
   onNavigateToPenagihanDc,
   onNavigateToApprovalSetoranDc,
   onNavigateToPrioritasDc,
+  onNavigateToDataOlt,
   onNavigateToChangePassword,
   onLogout,
 }: Props) {
@@ -149,6 +152,9 @@ export function HomeScreen({
       label: "Monitor Isolir",
       onPress: onNavigateToIsolirMonitor,
     });
+  }
+  if (canViewDataOlt(profile.role)) {
+    menuItems.push({ key: "dataOlt", icon: "📡", label: "Data OLT", onPress: onNavigateToDataOlt });
   }
   if (canManagePaket(profile.role)) {
     menuItems.push({ key: "paket", icon: "📶", label: "Kelola Paket", onPress: onNavigateToPaket });

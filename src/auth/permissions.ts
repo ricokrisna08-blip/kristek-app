@@ -122,3 +122,14 @@ export function canApproveSetoranDc(role: Role): boolean {
 export function canManagePrioritasDc(role: Role): boolean {
   return role === "pemilik";
 }
+
+// OLT melayani semua ODP lintas Wilayah, jadi Admin ikut lihat ringkasan
+// kapasitas PON (berguna sebelum bikin Tiket Instalasi), tapi upload
+// export OLT -- yang sekalian baca PPP aktif dari Mikrotik -- cuma Pemilik.
+export function canViewDataOlt(role: Role): boolean {
+  return role === "pemilik" || role === "admin";
+}
+
+export function canUploadDataOlt(role: Role): boolean {
+  return role === "pemilik";
+}

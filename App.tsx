@@ -33,6 +33,7 @@ import { ApprovalSetoranDcScreen } from "./src/screens/ApprovalSetoranDcScreen";
 import { ChangePasswordScreen } from "./src/screens/ChangePasswordScreen";
 import { PrioritasDcScreen } from "./src/screens/PrioritasDcScreen";
 import { IsolirMonitorScreen } from "./src/screens/IsolirMonitorScreen";
+import { DataOltScreen } from "./src/screens/DataOltScreen";
 
 type Screen =
   | "home"
@@ -58,7 +59,8 @@ type Screen =
   | "approvalSetoranDc"
   | "changePassword"
   | "prioritasDc"
-  | "isolirMonitor";
+  | "isolirMonitor"
+  | "dataOlt";
 
 // Web tidak support expo-notifications sama sekali, jadi handler ini cuma
 // perlu di-set di native supaya alert push tetap muncul walau app lagi
@@ -306,6 +308,9 @@ export default function App() {
     if (screen === "isolirMonitor") {
       return <IsolirMonitorScreen profile={currentProfile} onBack={() => setScreen("home")} />;
     }
+    if (screen === "dataOlt") {
+      return <DataOltScreen profile={currentProfile} onBack={() => setScreen("home")} />;
+    }
     if (screen === "tiketDetail" && selectedTiketId) {
       return (
         <TiketDetailScreen
@@ -343,6 +348,7 @@ export default function App() {
         onNavigateToPenagihanDc={() => setScreen("penagihanDc")}
         onNavigateToApprovalSetoranDc={() => setScreen("approvalSetoranDc")}
         onNavigateToPrioritasDc={() => setScreen("prioritasDc")}
+        onNavigateToDataOlt={() => setScreen("dataOlt")}
         onNavigateToChangePassword={() => setScreen("changePassword")}
         onLogout={handleLogout}
       />

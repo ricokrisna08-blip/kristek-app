@@ -22,6 +22,8 @@ import {
   canViewPengajuanCuti,
   canTriggerWaBlast,
   canResetTiketData,
+  canViewDataOlt,
+  canUploadDataOlt,
 } from "../permissions";
 
 test("Pemilik can manage accounts", () => {
@@ -278,4 +280,16 @@ test("Only Pemilik can bulk-reset Tiket/Notifikasi data", () => {
   expect(canResetTiketData("pemilik")).toBe(true);
   expect(canResetTiketData("admin")).toBe(false);
   expect(canResetTiketData("teknisi")).toBe(false);
+});
+
+test("Pemilik and Admin can view Data OLT, Teknisi/DC cannot", () => {
+  expect(canViewDataOlt("pemilik")).toBe(true);
+  expect(canViewDataOlt("admin")).toBe(true);
+  expect(canViewDataOlt("teknisi")).toBe(false);
+  expect(canViewDataOlt("dc")).toBe(false);
+});
+
+test("Only Pemilik can upload the OLT export", () => {
+  expect(canUploadDataOlt("pemilik")).toBe(true);
+  expect(canUploadDataOlt("admin")).toBe(false);
 });
